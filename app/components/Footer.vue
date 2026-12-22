@@ -25,7 +25,8 @@
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const year = new Date().getFullYear()
+// サーバーで決めた年をクライアントに引き継ぎ、年越し前後の Hydration mismatch を防ぐ
+const year = useState('footer-year', () => new Date().getFullYear())
 const root = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | null = null
 
